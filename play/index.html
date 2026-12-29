@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- The page around the browser version. Godot fills in the $NAMES when it
+     exports the Web preset. It ends up as site/play/index.html, so it uses the
+     website's own style.css and pictures. -->
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play OverRoot</title>
+<meta name="description" content="Play OverRoot in your browser against bots. Nothing to install.">
+<meta name="theme-color" content="#04080c">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{height:100%}body{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#010304}
+#canvas{position:absolute;inset:0;display:block;outline:none}
+#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;overflow:auto;background:linear-gradient(#04080cb0,#04080ce8),url(../media/match.jpg) center/cover}
+#cover h1{font-size:clamp(36px,6vw,64px)}#cover p{max-width:48ch}#cover .row{justify-content:center}
+#bar{width:min(420px,80vw);height:14px;border:1px solid var(--cyan);border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--cyan)}
+/* Godot makes the game as big as the window, so nothing may sit above it. */
+.playing{grid-template-rows:minmax(0,1fr)}.playing header{display:none}
+[hidden]{display:none!important}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head><body>
+<header><nav aria-label="Main"><a class="name" href="../index.html"><svg viewBox="-20 -16 44 32" class="shape" aria-hidden="true"><polygon points="20,0 -14,-12 -14,12"/></svg>OverRoot</a>
+<a href="../index.html#classes">Classes</a></nav></header>
+<main id="stage"><canvas id="canvas" tabindex="0" hidden>The game needs a browser that can draw it.</canvas>
+<div id="cover"><h1>Play OverRoot</h1>
+<p id="say" role="status">Play against bots right here. You need a keyboard and a mouse, and the download is about 11 MB.</p>
+<div id="bar" hidden><i></i></div>
+<div class="row"><button id="full" class="main" type="button">Play in fullscreen</button><button id="start" type="button">Play in this tab</button><a id="back" class="button" href="../index.html">Back to the website</a></div></div></main>
+<script src="index.js"></script>
+<script>{
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1659704,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, $ = id => document.getElementById(id), stage = $('stage'), canvas = $('canvas');
+const say = text => { $('say').textContent = text; }, stop = text => { say(text); $('bar').hidden = $('start').hidden = $('full').hidden = true; document.body.classList.remove('playing'); $('cover').hidden = false; };
+let running = false;
+
+// The engine file is stored compressed (export_step.gd): unpack it on the way in.
+const plain = window.fetch.bind(window);
+window.fetch = async (what, how) => {
+  const url = String(what?.url ?? what);
+  if (!url.endsWith('.wasm')) return plain(what, how);
+  const packed = await plain(url + '.packed', how);
+  if (!packed.ok) return packed;
+  return new Response(packed.body.pipeThrough(new DecompressionStream('gzip')), {headers: {'Content-Type': 'application/wasm'}});
+};
+
+const start = async () => {
+  $('start').hidden = $('full').hidden = $('back').hidden = true; $('bar').hidden = false; say('Loading…');
+  try {
+    canvas.hidden = false; document.body.classList.add('playing');
+    await new Engine(config).startGame({canvas, onProgress: (now, all) => {
+      const part = all > 0 ? Math.min(now / all, 1) : 0;
+      $('bar').firstChild.style.width = part * 100 + '%';
+      say(part < 1 ? `Loading… ${Math.floor(part * 100)}%` : 'Starting…');
+    }});
+    running = true; $('cover').hidden = true; canvas.focus();
+  } catch (error) {
+    console.error(error); canvas.hidden = true; $('back').hidden = false;
+    if (document.fullscreenElement) document.exitFullscreen();
+    stop('The game couldn’t start here. Try the latest Chrome, Edge or Firefox.');
+  }
+};
+
+// In fullscreen, where the browser allows it (Chrome, Edge), Esc and shortcuts
+// like Ctrl+W go to the game; hold Esc to leave. Also for the game's own setting.
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) navigator.keyboard?.lock?.(['Escape', 'KeyW', 'KeyT', 'KeyN']).catch(() => {});
+});
+// Ctrl+W deletes a word in a real terminal, but closes the tab here: ask first.
+addEventListener('beforeunload', event => { if (running) event.preventDefault(); });
+
+const missing = typeof Engine == 'undefined' ? ['the game files'] : Engine.getMissingFeatures({threads: false});
+if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+  stop('OverRoot needs a computer with a keyboard, because half the game is typing in a terminal. On this device you can watch every class in action instead.');
+  $('back').href = '../index.html#classes'; $('back').textContent = 'See the classes'; $('back').classList.add('main');
+} else if (location.protocol == 'file:') stop('The game can’t run from a file on your computer. Use tools/serve_site.sh, or the website.');
+else if (missing.length || !window.DecompressionStream) stop('This browser is missing something the game needs. Try the latest Chrome, Edge or Firefox.');
+else {
+  $('start').onclick = start;
+  $('full').onclick = () => { stage.requestFullscreen().catch(() => {}); start(); }; // refused: it plays in the tab
+  if (!document.fullscreenEnabled) { $('full').hidden = true; $('start').classList.add('main'); }
+}
+}</script></body></html>
+

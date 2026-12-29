@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OverRoot</title>
+<meta name="description" content="A neon team arena shooter where every player also has a hacking terminal. Ten classes, five modes, bots and LAN play.">
+<meta property="og:title" content="OverRoot"><meta property="og:description" content="A neon team arena shooter where every player also has a hacking terminal. Ten classes, five modes, bots and LAN play.">
+<meta property="og:image" content="https://j-acklen.github.io/overroot-demo/media/match.jpg"><meta property="og:url" content="https://j-acklen.github.io/overroot-demo/">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04080c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="name" href="index.html"><svg viewBox="-20 -16 44 32" class="shape" aria-hidden="true"><polygon points="20,0 -14,-12 -14,12"/></svg>OverRoot</a>
+<a href="index.html#hacking">Hacking</a><a href="index.html#classes">Classes</a><a href="index.html#modes">Modes</a><a class="cta" href="index.html#play">Play</a></nav></header>
+<main id="main">
+<section class="hero">
+<video id="hero" src="media/match.mp4" poster="media/match.jpg" muted loop autoplay playsinline preload="auto" aria-label="Two teams of bots fighting, seen from above"></video>
+<div class="in"><h1>OverRoot</h1>
+<p>A team arena shooter where every player also has a terminal. Fight on the field, or hack to pay for your team’s upgrades.</p>
+<div class="row"><a class="button main" href="#play">Play the demo</a><a class="button" href="#classes">See the classes</a><button id="still" type="button" aria-pressed="false">Pause video</button></div></div>
+</section>
+<section class="band alt" id="hacking"><div class="in split">
+<div class="text"><h2>Your keyboard is a weapon too</h2>
+<p>Half your screen is the arena. The other half is a working terminal. Press Esc to switch between them at any moment, while the match goes on around your avatar.</p>
+<p>Your team always has three hacking jobs open. Find a file, trace a login, kill a rogue process: a job counts the moment you do it.</p>
+<p>Jobs earn team points. Team points buy upgrades for everyone, like faster fire, more health or an extra life.</p>
+<pre aria-label="Example of a job in the terminal"><b>hacker@overroot</b> $ ps
+ 5008  root  cryptod_c47
+<b>hacker@overroot</b> $ kill 5008
+<i>JOB COMPLETE: Kill a Rogue Process</i></pre></div>
+<video class="clip" src="media/terminal.mp4" poster="media/terminal.jpg" width="1280" height="720" muted loop autoplay playsinline controls preload="metadata" aria-label="A player's screen: jobs typed into the terminal on the left, the arena on the right"></video>
+</div></section>
+<section class="band" id="classes"><div class="in">
+<div class="text"><h2>Ten classes</h2><p>Everyone starts as Standard. A class costs 10 of your own points, which you earn with kills and jobs. Each one has its own outline, so you always know who you’re up against. Pick one to see it in action and try its weapons.</p></div>
+<div class="cards"><a href="classes/standard.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="20,0 -14,-12 -14,12"/></svg><h3>Standard</h3><p>The all-rounder. Never a wrong choice.</p></a>
+<a href="classes/melee.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="24,0 -10,-14 -3,0 -10,14"/><line x1="6" y1="13" x2="40" y2="13"/></svg><h3>Melee</h3><p>No gun. Gets close, stays close, and cuts.</p></a>
+<a href="classes/sniper.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="24,0 -12,-8 -18,0 -12,8"/><line x1="24" y1="0" x2="46" y2="0"/></svg><h3>Sniper</h3><p>Long range, few shots, fragile. Can vanish.</p></a>
+<a href="classes/shotgun.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="14,-9 14,9 -10,15 -16,0 -10,-15"/><line x1="14" y1="-5" x2="26" y2="-5"/><line x1="14" y1="5" x2="26" y2="5"/></svg><h3>Shotgun</h3><p>Devastating up close, harmless across the room.</p></a>
+<a href="classes/hacker.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="18,0 6,-12 -12,-12 -6,0 -12,12 6,12"/><line x1="-6" y1="0" x2="-18" y2="-14"/><circle cx="-18" cy="-14" r="3"/></svg><h3>Hacker</h3><p>Weak gun, strong terminal. Breaks everyone else's gear.</p></a>
+<a href="classes/engineer.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="16,-10 16,10 -12,14 -17,8 -17,-8 -12,-14"/><rect x="-14" y="-5" width="9" height="10"/></svg><h3>Engineer</h3><p>Slow. Builds cover and a turret, and holds ground.</p></a>
+<a href="classes/medic.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="27,0 14,-9 6,-6 6,-15 -6,-15 -6,-6 -17,-6 -17,6 -6,6 -6,15 6,15 6,6 14,9"/></svg><h3>Medic</h3><p>Keeps the team standing, makes one of them frightening.</p></a>
+<a href="classes/heavy.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="18,-10 18,10 8,19 -12,19 -20,10 -20,-10 -12,-19 8,-19"/><line x1="18" y1="-5" x2="33" y2="-5"/><line x1="18" y1="0" x2="33" y2="0"/><line x1="18" y1="5" x2="33" y2="5"/></svg><h3>Heavy</h3><p>A slow juggernaut and a storm of bullets.</p></a>
+<a href="classes/bomber.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="15,0 12,9 4,14 -6,14 -14,8 -16,0 -14,-8 -6,-14 4,-14 12,-9"/><line x1="10" y1="0" x2="25" y2="-7"/></svg><h3>Bomber</h3><p>Nobody is safe behind cover.</p></a>
+<a href="classes/trapper.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="20,-7 9,0 20,7 -3,15 -16,7 -16,-7 -3,-15"/><line x1="2" y1="-12" x2="2" y2="12"/></svg><h3>Trapper</h3><p>Decides where you can't walk.</p></a></div>
+</div></section>
+<section class="band alt" id="modes"><div class="in"><h2>Five modes</h2>
+<dl><div><dt>Elimination</dt><dd>Each team shares a pool of lives. Run the other team out.</dd></div>
+<div><dt>Control Point</dt><dd>Hold the point to run down your team's timer. First to 0:00 wins.</dd></div>
+<div><dt>Team Deathmatch</dt><dd>Unlimited respawns. First team to the kill target wins.</dd></div>
+<div><dt>Domination</dt><dd>Three points. Every point your team holds scores over time.</dd></div>
+<div><dt>Capture the Flag</dt><dd>Steal the enemy's data core and bring it to your own base.</dd></div></dl>
+<p class="dim">Play offline against bots on three difficulties, or with friends on the same network. Bots fill empty slots, and you can build your own maps in the level editor.</p>
+</div></section>
+<section class="band" id="play"><div class="in"><h2>Play the demo</h2><div class="split even">
+<div class="slot"><div class="screen"><img src="media/match.jpg" alt="" loading="lazy"><div><h3>Play in your browser</h3><a class="button main" href="play/index.html">Start the demo</a></div></div>
+<p>Nothing to install.</p></div>
+<div class="slot"><h3>Download</h3><p>The full game for your computer: practice against bots, LAN matches and the level editor.</p>
+<ul class="get"><li><button type="button" disabled>Windows<span>Coming soon</span></button></li><li><button type="button" disabled>Linux<span>Coming soon</span></button></li><li><button type="button" disabled>macOS<span>Coming soon</span></button></li></ul></div>
+</div></div></section>
+</main>
+<footer><p>OverRoot is in development. Clips show bots playing the current build, so details may change.</p></footer>
+<script src="site.js"></script>
+</body></html>

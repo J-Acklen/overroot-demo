@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hacker - OverRoot</title>
+<meta name="description" content="Weak gun, strong terminal. Breaks everyone else's gear. See the Hacker class in action, try its weapons and read its upgrades.">
+<meta property="og:title" content="Hacker - OverRoot"><meta property="og:description" content="Weak gun, strong terminal. Breaks everyone else's gear. See the Hacker class in action, try its weapons and read its upgrades.">
+<meta property="og:image" content="https://j-acklen.github.io/overroot-demo/media/hacker.jpg"><meta property="og:url" content="https://j-acklen.github.io/overroot-demo/classes/hacker">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04080c">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="name" href="../index.html"><svg viewBox="-20 -16 44 32" class="shape" aria-hidden="true"><polygon points="20,0 -14,-12 -14,12"/></svg>OverRoot</a>
+<a href="../index.html#hacking">Hacking</a><a href="../index.html#classes">Classes</a><a href="../index.html#modes">Modes</a><a class="cta" href="../index.html#play">Play</a></nav></header>
+<main id="main">
+<nav class="pick" aria-label="Classes"><a href="standard.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="20,0 -14,-12 -14,12"/></svg>Standard</a><a href="melee.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="24,0 -10,-14 -3,0 -10,14"/><line x1="6" y1="13" x2="40" y2="13"/></svg>Melee</a><a href="sniper.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="24,0 -12,-8 -18,0 -12,8"/><line x1="24" y1="0" x2="46" y2="0"/></svg>Sniper</a><a href="shotgun.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="14,-9 14,9 -10,15 -16,0 -10,-15"/><line x1="14" y1="-5" x2="26" y2="-5"/><line x1="14" y1="5" x2="26" y2="5"/></svg>Shotgun</a><a href="hacker.html" aria-current="page"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="18,0 6,-12 -12,-12 -6,0 -12,12 6,12"/><line x1="-6" y1="0" x2="-18" y2="-14"/><circle cx="-18" cy="-14" r="3"/></svg>Hacker</a><a href="engineer.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="16,-10 16,10 -12,14 -17,8 -17,-8 -12,-14"/><rect x="-14" y="-5" width="9" height="10"/></svg>Engineer</a><a href="medic.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="27,0 14,-9 6,-6 6,-15 -6,-15 -6,-6 -17,-6 -17,6 -6,6 -6,15 6,15 6,6 14,9"/></svg>Medic</a><a href="heavy.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="18,-10 18,10 8,19 -12,19 -20,10 -20,-10 -12,-19 8,-19"/><line x1="18" y1="-5" x2="33" y2="-5"/><line x1="18" y1="0" x2="33" y2="0"/><line x1="18" y1="5" x2="33" y2="5"/></svg>Heavy</a><a href="bomber.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="15,0 12,9 4,14 -6,14 -14,8 -16,0 -14,-8 -6,-14 4,-14 12,-9"/><line x1="10" y1="0" x2="25" y2="-7"/></svg>Bomber</a><a href="trapper.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="20,-7 9,0 20,7 -3,15 -16,7 -16,-7 -3,-15"/><line x1="2" y1="-12" x2="2" y2="12"/></svg>Trapper</a></nav>
+<section class="band top"><div class="in split">
+<div class="text"><h1>Hacker</h1><p class="lead">Weak gun, strong terminal. Breaks everyone else's gear.</p>
+<div class="bars"><div><span>Health</span><i style="--w:56.25%"></i><b>90</b></div><div><span>Move speed</span><i style="--w:97.78%"></i><b>220</b></div><div><span>Range</span><i style="--w:46.67%"></i><b>420</b></div></div>
+<div class="facts"><div><b>20</b><span>Damage</span></div><div><b>10</b><span>Magazine</span></div><div><b>1.8 s</b><span>Reload</span></div></div>
+<p><strong>Good at:</strong> earning upgrades, breaking up a push.<br><strong>Struggles with:</strong> any fair fight.</p></div>
+<video class="clip" src="../media/hacker.mp4" poster="../media/hacker.jpg" width="960" height="540" muted loop autoplay playsinline controls preload="metadata" aria-label="Bots playing; the camera follows a Hacker"></video>
+</div></section>
+<section class="band alt"><div class="in"><h2>Try it</h2>
+<canvas id="range" tabindex="0" aria-label="Firing range with the Hacker's weapons"></canvas>
+<div class="ctl"><button id="b1" type="button">Packet Gun</button><button id="b2" type="button">Jam</button><button id="b3" type="button">Firewall</button>
+<p class="dim">It plays by itself until you take over. Aim with the mouse, left and right click to attack, WASD to move. A simplified version of the game.</p></div>
+<div class="moves"><div><h3>Packet Gun</h3><span class="key">Left click</span><p>Light and steady. You also earn 25% more own points from jobs.</p></div>
+<div><h3>Jam</h3><span class="key">Right click</span><p>One enemy can't reload or right click for 3 s.</p></div>
+<div><h3>Firewall</h3><span class="key">Signature move, always on</span><p>Opening the terminal shields your avatar from the next 60 damage.</p></div></div>
+</div></section>
+<section class="band"><div class="in split even">
+<div><h2>Your upgrades</h2><p class="dim">Bought with your own points.</p>
+<ul class="list"><li><div><h3>Firewall</h3><p>Opening the terminal shields your avatar from the next 60 damage.</p></div><span>25 points</span></li><li><div><h3>Overtime</h3><p>+25% more own points from jobs.</p></div><span>14 points<br>up to 2 times</span></li><li><div><h3>Scan Pulse</h3><p>Jam also marks the enemy 5 s: +15% damage from your team.</p></div><span>12 points</span></li><li><div><h3>Turncoat</h3><p>Jam an Engineer: their turrets fight for you for 8 s.</p></div><span>18 points</span></li><li><div><h3>Chain Jam</h3><p>Jam jumps to a second enemy within 100.</p></div><span>16 points</span></li></ul></div>
+<div><h2>Team upgrades</h2><p class="dim">Bought with team points, for everyone. What each does for Hacker:</p>
+<ul class="list"><li><div><h3>Rate of Fire</h3><p>-0.12 s between shots</p></div><span>from 15 points</span></li><li><div><h3>Movement Speed</h3><p>+30 move speed</p></div><span>from 20 points</span></li><li><div><h3>Max Health</h3><p>+20 health</p></div><span>from 20 points</span></li><li><div><h3>Bullet Damage</h3><p>+6 damage</p></div><span>from 20 points</span></li><li><div><h3>Bullet Speed</h3><p>+40 bullet speed</p></div><span>from 15 points</span></li></ul></div>
+</div></section>
+<nav class="turn" aria-label="Next and previous class"><a href="shotgun.html"><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="14,-9 14,9 -10,15 -16,0 -10,-15"/><line x1="14" y1="-5" x2="26" y2="-5"/><line x1="14" y1="5" x2="26" y2="5"/></svg><span>Previous<b>Shotgun</b></span></a><a href="engineer.html"><span>Next<b>Engineer</b></span><svg viewBox="-30 -22 76 44" class="shape" aria-hidden="true"><polygon points="16,-10 16,10 -12,14 -17,8 -17,-8 -12,-14"/><rect x="-14" y="-5" width="9" height="10"/></svg></a></nav>
+</main>
+<footer><p>OverRoot is in development. Clips show bots playing the current build, so details may change.</p></footer>
+<script src="../site.js"></script>
+<script>const CLASS={"id":"hacker","spd":220,"shape":[[18,0],[6,-12],[-12,-12],[-6,0],[-12,12],[6,12]],"extra":[["line",-6,0,-18,-14],["dot",-18,-14]],"contact":0,"m1":{"n":"Packet Gun","kind":"gun","dmg":20,"num":1,"mag":10,"cd":0.8,"cd0":0.8,"rel":1.8,"range":420,"v":300,"spread":0},"m2":{"n":"Jam","kind":"jam","cd":10,"range":300,"v":300},"sig":{"n":"Firewall","kind":"firewall","cd":20,"range":250,"passive":true}}</script>
+<script src="../range.js"></script>
+</body></html>
