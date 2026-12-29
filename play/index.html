@@ -4,7 +4,7 @@
      website's own style.css and pictures. -->
 <html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Play OverRoot</title>
-<meta name="description" content="Play OverRoot in your browser against bots. Nothing to install.">
+<meta name="description" content="Play OverRoot in your browser, against bots or with friends. Nothing to install.">
 <meta name="theme-color" content="#04080c">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap">
@@ -28,12 +28,52 @@ html,body{height:100%}body{display:grid;grid-template-rows:auto minmax(0,1fr);ov
 <a href="../index.html#classes">Classes</a></nav></header>
 <main id="stage"><canvas id="canvas" tabindex="0" hidden>The game needs a browser that can draw it.</canvas>
 <div id="cover"><h1>Play OverRoot</h1>
-<p id="say" role="status">Play against bots right here. You need a keyboard and a mouse, and the download is about 11 MB.</p>
+<p id="say" role="status">Play against bots, or with friends using a lobby code. You need a keyboard and a mouse, and the download is about 11 MB.</p>
 <div id="bar" hidden><i></i></div>
 <div class="row"><button id="full" class="main" type="button">Play in fullscreen</button><button id="start" type="button">Play in this tab</button><a id="back" class="button" href="../index.html">Back to the website</a></div></div></main>
+<script>{
+// What the game asks of this page (Platform.page()).
+const query = new URLSearchParams(location.search), title = document.title;
+let invite = query.get('join') ?? '', awake = false;
+window.overroot = {
+  meet: location.hostname == 'localhost' ? query.get('meet') ?? '' : '', // a test meeting point
+  takeInvite: () => { const code = invite; invite = ''; return code; },
+  visible: () => !document.hidden,
+  inviteLink: code => location.origin + location.pathname + '?join=' + code,
+  session: (on, text) => { awake = on; ticker.postMessage(on); document.title = text ? text + ' - OverRoot' : title; },
+};
+// Browsers stop drawing a hidden tab, and the game stops with it. The host's
+// page runs the match for everyone, so during an online session the frames keep
+// coming from a timer. Only a worker's timer isn't slowed down when hidden.
+const ticker = new Worker(URL.createObjectURL(new Blob([`let on = false, due = 0, timer;
+const next = () => { clearTimeout(timer); if (on) { due = Math.max(due + 1000 / 60, performance.now()); timer = setTimeout(() => postMessage(0), due - performance.now()); } };
+onmessage = ({data}) => { if (data == 'done') next(); else if (data != on) { on = data; next(); } };`])));
+const draw = window.requestAnimationFrame.bind(window);
+let waiting = new Map(), last = 0, asked = false;
+const run = time => { const now = waiting; waiting = new Map(); for (const f of now.values()) f(time); };
+window.requestAnimationFrame = f => {
+  waiting.set(++last, f);
+  if (!asked) { asked = true; draw(time => { asked = false; run(time); }); }
+  return last;
+};
+window.cancelAnimationFrame = id => waiting.delete(id);
+ticker.onmessage = () => {
+  if (awake && document.hidden) {
+    run(performance.now());
+    // The game still updates its shapes, and with no frame drawn nobody sends
+    // those commands off: the queue fills up and the page freezes.
+    document.getElementById('canvas').getContext('webgl2')?.flush();
+  }
+  ticker.postMessage('done'); // only then the next step, so they can't pile up
+};
+// Closing the tab: say goodbye, or the others only notice after many seconds.
+const Link = window.RTCPeerConnection, links = new Set();
+if (Link) window.RTCPeerConnection = class extends Link { constructor(...a) { super(...a); links.add(this); } };
+addEventListener('pagehide', () => links.forEach(link => link.close()));
+}</script>
 <script src="index.js"></script>
 <script>{
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1659704,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, $ = id => document.getElementById(id), stage = $('stage'), canvas = $('canvas');
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1671120,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, $ = id => document.getElementById(id), stage = $('stage'), canvas = $('canvas');
 const say = text => { $('say').textContent = text; }, stop = text => { say(text); $('bar').hidden = $('start').hidden = $('full').hidden = true; document.body.classList.remove('playing'); $('cover').hidden = false; };
 let running = false;
 
@@ -79,6 +119,8 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
 } else if (location.protocol == 'file:') stop('The game can’t run from a file on your computer. Use tools/serve_site.sh, or the website.');
 else if (missing.length || !window.DecompressionStream) stop('This browser is missing something the game needs. Try the latest Chrome, Edge or Firefox.');
 else {
+  const code = new URLSearchParams(location.search).get('join')?.replace(/[^a-z]/gi, '').slice(0, 4).toUpperCase();
+  if (code) say(`You’re invited to lobby ${code}. You need a keyboard and a mouse, and the download is about 11 MB.`);
   $('start').onclick = start;
   $('full').onclick = () => { stage.requestFullscreen().catch(() => {}); start(); }; // refused: it plays in the tab
   if (!document.fullscreenEnabled) { $('full').hidden = true; $('start').classList.add('main'); }
